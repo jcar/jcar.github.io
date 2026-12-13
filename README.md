@@ -156,9 +156,9 @@ The default Actions token only sees public repos. To see the private ones, the w
 
 | Setting | Where | Holds |
 |---|---|---|
-| `LAUNCHER_APP_ID` | Actions **variable** | The App's ID (not secret) |
+| `LAUNCHER_APP_CLIENT_ID` | Actions **variable** | The App's Client ID (not secret) |
 | `LAUNCHER_APP_KEY` | Actions **secret** | The App's private key (`.pem`) |
-| `LAUNCHER_TOKEN` | Actions **secret** | Fallback personal token, used only if `LAUNCHER_APP_ID` isn't set |
+| `LAUNCHER_TOKEN` | Actions **secret** | Fallback personal token, used only if `LAUNCHER_APP_CLIENT_ID` isn't set |
 
 **Setting up the App (one time):**
 
@@ -167,11 +167,11 @@ The default Actions token only sees public repos. To see the private ones, the w
    - **Webhook:** uncheck **Active**.
    - **Repository permissions:** Pages: Read-only (Metadata: Read-only is added automatically).
    - **Where can this be installed:** Only on this account.
-2. After creating it, note the **App ID** at the top of the page, then click **Generate a private key**. A `.pem` file downloads.
+2. After creating it, note the **Client ID** at the top of the page (it starts with `Iv`), then click **Generate a private key**. A `.pem` file downloads.
 3. Click **Install App** in the sidebar → install on `jcar` → **All repositories**. New repos are covered automatically.
 4. Save both settings. Reading the key from the file works with or without `!`:
    ```sh
-   gh variable set LAUNCHER_APP_ID -R jcar/jcar.github.io -b <app-id>
+   gh variable set LAUNCHER_APP_CLIENT_ID -R jcar/jcar.github.io -b <client-id>
    gh secret set LAUNCHER_APP_KEY -R jcar/jcar.github.io < ~/Downloads/<app-name>.*.private-key.pem
    ```
 5. Run Build launcher and check the log shows `Found N Pages sites out of M repos` with M counting private repos. Then delete the `.pem` file and the old personal token (github.com/settings/personal-access-tokens) and remove the `LAUNCHER_TOKEN` secret.
