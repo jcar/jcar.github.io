@@ -1,6 +1,6 @@
 {
   "owner": "jcar",
-  "generatedAt": "2026-11-03T14:21:52.743Z",
+  "generatedAt": "2026-12-13T19:43:40.274Z",
   "projects": [
     {
       "name": "alicorn-adventures",
@@ -40,7 +40,7 @@
       "icon": "icons/black-bass.webp",
       "language": "TypeScript",
       "private": true,
-      "pushedAt": "2026-11-01T06:15:50Z"
+      "pushedAt": "2026-11-09T04:35:20Z"
     },
     {
       "name": "blue-marlin",
@@ -67,6 +67,18 @@
       "language": "TypeScript",
       "private": true,
       "pushedAt": "2026-10-21T01:45:29Z"
+    },
+    {
+      "name": "chess-drills-kids",
+      "title": "Chess Drills Kids",
+      "description": "Offline iPad chess-openings trainer for young tournament players (London + Caro-Kann), Stockfish-graded",
+      "url": "https://jcar.github.io/chess-drills-kids/",
+      "repoUrl": "https://github.com/jcar/chess-drills-kids",
+      "topics": [],
+      "icon": null,
+      "language": "TypeScript",
+      "private": false,
+      "pushedAt": "2026-12-13T19:32:02Z"
     },
     {
       "name": "chess-openings",
@@ -102,7 +114,19 @@
       "icon": "🕊️",
       "language": "Python",
       "private": true,
-      "pushedAt": "2026-11-02T21:53:18Z"
+      "pushedAt": "2026-12-13T12:37:47Z"
+    },
+    {
+      "name": "downwind",
+      "title": "Downwind",
+      "description": "A top-down whitetail still-hunt in the browser. One November morning, one tag.",
+      "url": "https://jcar.github.io/downwind/",
+      "repoUrl": "https://github.com/jcar/downwind",
+      "topics": [],
+      "icon": null,
+      "language": "GDScript",
+      "private": true,
+      "pushedAt": "2026-11-09T20:27:58Z"
     },
     {
       "name": "dragon-school",
@@ -141,6 +165,18 @@
       "pushedAt": "2025-09-04T15:44:14Z"
     },
     {
+      "name": "pass-the-acorn",
+      "title": "Pass The Acorn",
+      "description": "Free conversation cards for families, set in an illustrated woodland.",
+      "url": "https://passtheacorn.com/",
+      "repoUrl": "https://github.com/jcar/pass-the-acorn",
+      "topics": [],
+      "icon": null,
+      "language": "TypeScript",
+      "private": false,
+      "pushedAt": "2026-12-13T19:38:03Z"
+    },
+    {
       "name": "pwf-analysis",
       "title": "Pwf Analysis",
       "description": "Deterministic analysis of a private fishing club's member reports: what works, where, and when.",
@@ -163,6 +199,18 @@
       "language": "Vue",
       "private": true,
       "pushedAt": "2026-04-28T20:34:26Z"
+    },
+    {
+      "name": "venery",
+      "title": "Venery",
+      "description": "",
+      "url": "https://jcar.github.io/venery/",
+      "repoUrl": "https://github.com/jcar/venery",
+      "topics": [],
+      "icon": null,
+      "language": "TypeScript",
+      "private": true,
+      "pushedAt": "2026-11-08T17:37:33Z"
     },
     {
       "name": "wasteland-racers",
