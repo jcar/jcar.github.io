@@ -12,15 +12,15 @@
     "title": "The Store",
     "topic": "store",
     "apps": {
-      "alicorn-adventures": { "title": "Alicorn Adventures", "blurb": "Fly around and help your friends", "art": "store/art/alicorn-adventures.webp" },
-      "dragon-school": { "title": "Dragon School", "blurb": "Letters and numbers with Sparky", "art": "store/art/dragon-school.webp" },
-      "wasteland-racers": { "title": "Wasteland Racers", "blurb": "Race big silly trucks", "art": "store/art/wasteland-racers.webp" },
-      "chess-club": { "title": "Chess Quest", "blurb": "Learn chess with a pirate fox", "art": "store/art/chess-club.webp" },
-      "chess-drills-kids": { "title": "Opening Quest", "blurb": "Win your first moves", "art": "store/art/chess-drills-kids.webp" },
-      "pass-the-acorn": { "title": "Pass the Acorn", "blurb": "Questions to talk about together", "art": "store/art/pass-the-acorn.webp" },
-      "black-bass": { "title": "Black Bass", "blurb": "Catch the biggest bass", "art": "store/art/black-bass.webp" },
-      "blue-marlin": { "title": "Blue Marlin", "blurb": "Fish the deep blue sea", "art": "store/art/blue-marlin.webp" },
-      "chess-trainer": { "title": "Chess Hall", "blurb": "Chess lessons and puzzles", "art": "store/art/chess-trainer.webp" }
+      "alicorn-adventures": { "title": "Alicorn Adventures", "blurb": "Fly around and help your friends", "art": "art/alicorn-adventures.webp" },
+      "dragon-school": { "title": "Dragon School", "blurb": "Letters and numbers with Sparky", "art": "art/dragon-school.webp" },
+      "wasteland-racers": { "title": "Wasteland Racers", "blurb": "Race big silly trucks", "art": "art/wasteland-racers.webp" },
+      "chess-club": { "title": "Chess Quest", "blurb": "Learn chess with a pirate fox", "art": "art/chess-club.webp" },
+      "chess-drills-kids": { "title": "Opening Quest", "blurb": "Win your first moves", "art": "art/chess-drills-kids.webp" },
+      "pass-the-acorn": { "title": "Pass the Acorn", "blurb": "Questions to talk about together", "art": "art/pass-the-acorn.webp" },
+      "black-bass": { "title": "Black Bass", "blurb": "Catch the biggest bass", "art": "art/black-bass.webp" },
+      "blue-marlin": { "title": "Blue Marlin", "blurb": "Fish the deep blue sea", "art": "art/blue-marlin.webp" },
+      "chess-trainer": { "title": "Chess Hall", "blurb": "Chess lessons and puzzles", "art": "art/chess-trainer.webp" }
     }
   },
   "domains": {

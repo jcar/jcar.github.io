@@ -1,6 +1,6 @@
-# Launchpad
+# The Store
 
-The front door to everything I publish on GitHub Pages: **https://jcar.github.io**
+The front door to everything I publish: **https://jcar.github.io**. The kids' apps are big picture cards at the top. Everything else is below.
 
 This is the ops guide: how the site works, how I organize projects, and what to do when something needs changing or breaks.
 
@@ -27,7 +27,10 @@ scripts/build-projects.mjs ──► projects.json ──► index.html (the pag
 | `index.html` | The page itself | Rarely |
 | `launcher.config.json` | Display names, icons, groups, exclusions | Yes, this is the control panel |
 | `icons/` | App icons shown on the cards (256px WebP or SVG) | When an app's icon changes |
-| `store/` | The kids' store (see [The Store](#the-store)) | When its look or art changes |
+| `play.html` | Runs an app inside the store, with a home tab (Home Screen version only) | Rarely |
+| `store.css`, `catalog.js`, `sw.js` | Look, app list, offline support | Rarely |
+| `art/` | Picture cards for the top apps (960×600 WebP) | When adding a top app |
+| `store/` | Forwards the old `/store/` address here | No |
 | `projects.json` | Generated list of projects | No, the Action overwrites it |
 | `scripts/build-projects.mjs` | Builds `projects.json` from the GitHub API | Rarely |
 | `.github/workflows/build-launcher.yml` | Runs the script nightly and on demand | Rarely |
@@ -60,7 +63,7 @@ gh workflow run build-launcher.yml -R jcar/jcar.github.io
 | *(no group topic)* | Shows under **Everything else** |
 
 - Groups appear in the order listed under `categories` in `launcher.config.json`. A project with both `tool` and `game` goes in whichever group comes first.
-- Every topic in use also gets a filter chip at the top of the page, so other topics (like `chess` or `kids`) are useful for filtering even without a group of their own.
+- Search also matches topics, so others (like `chess` or `kids`) are useful even without a group of their own.
 - To add a group, add an entry to `categories`, e.g. `{ "topic": "data", "label": "Data & Viz" }`, then tag repos with `data`.
 
 **Every repo should have a description and a group topic.** If a card looks blank or lands in "Everything else," that's what's missing.
@@ -88,14 +91,14 @@ gh workflow run build-launcher.yml -R jcar/jcar.github.io
 
 | Key | What it does | Takes effect |
 |---|---|---|
-| `title` | Page heading and browser tab name | As soon as Pages redeploys (about 1 min) |
+| `title` | Page heading, if `store.title` isn't set | As soon as Pages redeploys (about 1 min) |
 | `categories` | Groups and their order | As soon as Pages redeploys |
 | `otherLabel` | Name of the catch-all group | As soon as Pages redeploys |
 | `titles` | Display names, e.g. `"muthur-terminal": "MU-TH-UR 6000"`. Otherwise the repo name is title-cased. | After the list rebuilds |
 | `icons` | Per repo: an image in this repo's `icons/` folder (`"black-bass": "icons/black-bass.webp"`) or an emoji (`"pwf-analysis": "🐟"`). Otherwise it gets a generated monogram tile. | After the list rebuilds |
 | `domains` | Address per repo, for apps not on GitHub Pages or to override one | After the list rebuilds |
 | `exclude` | Repo names to leave off (same as `launcher-hide`, but kept here) | After the list rebuilds |
-| `store` | The kids' store: its name, and each app's title, blurb and art | As soon as Pages redeploys |
+| `store` | The page's name, and the top apps with their titles, blurbs and art | As soon as Pages redeploys |
 | `includeForks` / `includeArchived` | Show forked or archived repos | After the list rebuilds |
 
 Pushing a change to `launcher.config.json` rebuilds the list automatically, so in practice every change shows up within a couple of minutes.
@@ -107,21 +110,20 @@ Pushing a change to `launcher.config.json` rebuilds the list automatically, so i
 - **Hosted anywhere else, such as Vercel:** add it to `domains`, e.g. `"lootloop": "smashgrab.app"`. That also puts it on the launcher, since only Pages sites are found automatically.
 - A `domains` entry always wins, so it can also correct an address that comes through wrong.
 
-## The Store
+## The top apps
 
-A kids' version of this page, at **https://jcar.github.io/store/**. On an iPad, open it in Safari and use Share → Add to Home Screen.
-
-**Adding an app.** Two ways, and either is enough:
+**Giving an app a picture card.** Two ways, and either is enough:
 - Add it under `store.apps` in `launcher.config.json`. Apps appear in the order written there.
 - Tag its repo `store`. It appears after the listed apps once the list rebuilds, using its launcher title and icon.
 
-The app also has to be on the launcher (Pages on or listed under `domains`, no `launcher-hide`). For a picture card, save a 960×600 WebP as `store/art/<repo-name>.webp` and set `art` to that path.
+For the picture, save a 960×600 WebP as `art/<repo-name>.webp` and set `art` to that path.
 
-**How it works**
-- Apps on `jcar.github.io` play inside the store (`play.html`), with a small home tab on the left edge. Apps with their own domain open on their own site.
+**How the page works**
+- In a browser, every app opens at its own address in a new tab.
+- From an iPad Home Screen there's no back button, so apps on `jcar.github.io` play inside `play.html`, which adds a small home tab on the left edge. Apps with their own domain open on their own site.
 - "New" shows for 21 days after a project first appears in `projects.json` (`addedAt`), until it's opened. "Updated" shows when the repo was pushed to since that device last opened the app.
-- `store/sw.js` keeps the store working offline. It covers `/store/` only. Each app handles its own offline files.
-- Installed on an iPad, the store keeps its own saves. They're separate from Safari's and from any game pinned to the Home Screen by itself.
+- The Home Screen version opens offline. `sw.js` covers `index.html` and `play.html` only, never `/`, so it can't take charge of the apps. Don't widen it.
+- On an iPad, the Home Screen version keeps its own saves. They're separate from Safari's and from any game pinned by itself.
 
 **Shared address, shared storage.** Every app on `jcar.github.io` shares one browser storage. An app's service worker must delete only caches that start with its own name, and its save keys need its own prefix.
 
@@ -171,7 +173,7 @@ gh api -X PUT repos/jcar/jcar.github.io/actions/permissions/workflow -f default_
 
 **The nightly run stopped happening.** GitHub disables scheduled workflows in repos with no activity for 60 days. Actions tab → Build launcher → **Enable workflow**.
 
-**The page loads but looks stale.** Check the "List refreshed" line under the search box. If it's old, run the workflow. If it's recent, hard-refresh the browser.
+**The page loads but looks stale.** Check `generatedAt` in `projects.json`. If it's old, run the workflow. If it's recent, hard-refresh the browser.
 
 ## Private repos
 
@@ -205,10 +207,10 @@ The default Actions token only sees public repos. To see the private ones, the w
 
 **Using a personal token instead:** create a fine-grained token (All repositories; Pages: Read-only) and save it as `LAUNCHER_TOKEN`. Run `gh secret set` in a regular terminal, because `!` in Claude Code can't answer the paste prompt and saves an empty secret. These tokens expire, and when one does, Build launcher fails with a 401.
 
-Cards for private repos leave out the GitHub link, since visitors would get a 404. The launcher page is public, so anything it lists (names, descriptions) is visible to anyone with the URL.
+The launcher page is public, so anything it lists (names, descriptions) is visible to anyone with the URL.
 
 To make a project private: `gh api -X PATCH repos/jcar/<repo> -f visibility=private`. Stars and watchers are erased. Its Pages builds then count against the account's Actions minutes.
 
 ## Using the page
 
-Type `/` to search, Enter opens the top match, Esc clears. Click a topic chip to filter. The page remembers your last few launches in a Recent row, stored in your browser only. On a phone, use Share → Add to Home Screen.
+Type `/` to search, Enter opens the top match, Esc clears. The last app opened shows at the top, stored on that device only. On an iPad or phone, use Share → Add to Home Screen.
