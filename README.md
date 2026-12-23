@@ -29,6 +29,7 @@ scripts/build-projects.mjs ──► projects.json ──► index.html (the pag
 | `icons/` | App icons shown on the cards (256px WebP or SVG) | When an app's icon changes |
 | `play.html` | Runs an app inside Basecamp, with a home tab (Home Screen version only) | Rarely |
 | `store.css`, `catalog.js`, `sw.js` | Look, app list, offline support | Rarely |
+| `backup.js` | Backs up and restores progress | When an app that saves progress is added |
 | `art/` | Picture cards for the top apps (960×600 WebP) | When adding a top app |
 | `store/` | Forwards the old `/store/` address here | No |
 | `projects.json` | Generated list of projects | No, the Action overwrites it |
@@ -125,6 +126,8 @@ For the picture, save a 960×600 WebP as `art/<repo-name>.webp` and set `art` to
 - "New" shows for 21 days after a project first appears in `projects.json` (`addedAt`), until it's opened. "Updated" shows when the repo was pushed to since that device last opened the app.
 - The Home Screen version opens offline. `sw.js` covers `index.html` and `play.html` only, never `/`, so it can't take charge of the apps. Don't widen it.
 - On an iPad, the Home Screen version keeps its own saves. They're separate from Safari's and from any game pinned by itself.
+
+**Backing up progress.** "Grown-ups: back up progress" at the bottom of the page saves everything the `jcar.github.io` apps keep on that device to one file: localStorage, plus IndexedDB for Godot games. Restoring replaces only the apps in the file, all or nothing, and can be undone once. Files can include player names, so don't commit one. When adding an app that saves progress, add its key prefix to `OWNERS` in `backup.js` so it's named in the list and replaced cleanly. Apps on their own domain can't be included.
 
 **Shared address, shared storage.** Every app on `jcar.github.io` shares one browser storage. An app's service worker must delete only caches that start with its own name, and its save keys need its own prefix.
 

@@ -6,7 +6,7 @@ const PREFIX = "store-";
 const CACHE = PREFIX + "v2";
 const WAIT_MS = 2500;
 const ROOT = new URL("./", self.location.href).href;
-const SHELL = ["index.html", "play.html", "store.css", "catalog.js", "manifest.webmanifest", "projects.json", "launcher.config.json"]
+const SHELL = ["index.html", "play.html", "store.css", "catalog.js", "backup.js", "manifest.webmanifest", "projects.json", "launcher.config.json"]
   .map((p) => ROOT + p);
 
 self.addEventListener("install", (event) => event.waitUntil((async () => {

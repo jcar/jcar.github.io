@@ -45,13 +45,22 @@
   <ul class="shelf" id="shelf"></ul>
   <div id="more"></div>
   <p class="empty" id="none" hidden>No apps by that name.</p>
+  <button class="grownups" id="grownups" type="button">Grown-ups: back up progress</button>
   <div class="note" id="install" hidden>
     <p><strong>Grown-ups:</strong> tap Share, then Add to Home Screen, to keep Basecamp on this iPad.</p>
     <button type="button" id="dismiss">Hide</button>
   </div>
 </main>
+<dialog class="backup" id="backup" aria-labelledby="b-title">
+  <h2 id="b-title"></h2>
+  <p id="b-text" aria-live="polite"></p>
+  <p class="small" id="b-small"></p>
+  <div id="b-buttons"></div>
+  <input type="file" id="b-file" accept=".json,application/json" hidden>
+</dialog>
 <script type="module">
 import { loadStore, opened, markOpened, badge, installed, playUrl, keepOffline, fillsScreen, fillScreen } from "./catalog.js";
+import * as backup from "./backup.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -172,8 +181,55 @@ try {
   addEventListener("pageshow", (e) => { if (e.persisted) render(); });
 } catch (err) {
   console.error(err);
+  $("grownups").hidden = true;
   $("shelf").replaceWith(el("p", { className: "empty", textContent: "Basecamp can't open right now. Check the internet, then try again." }));
 }
+
+// Back up progress: one pop-up that changes as you go.
+const day = (t) => new Date(t).toLocaleString([], { month: "long", day: "numeric", hour: "numeric", minute: "2-digit" });
+const named = (data) => {
+  const whose = backup.owners(data);
+  const names = store.apps.filter((a) => whose.has(a.name)).map((a) => a.title);
+  return names.length ? new Intl.ListFormat("en").format(names) : "no games by name";
+};
+function show(title, text, small, buttons) {
+  $("b-title").textContent = title;
+  $("b-text").textContent = text;
+  $("b-small").textContent = small;
+  $("b-small").hidden = !small;
+  $("b-buttons").replaceChildren(...buttons.filter(Boolean).map(([label, className, onclick]) => el("button", { type: "button", textContent: label, className, onclick })));
+}
+const close = ["Close", "plain", () => $("backup").close()];
+const failed = (err) => { console.error(err); show("That didn't work", err.message || "Something went wrong.", "Nothing was changed.", [["Try again", "home", openBackup], close]); };
+
+async function openBackup() {
+  try {
+    // Read first, so the tap on "Save" can open the Share sheet right away.
+    const [data, undo] = await Promise.all([backup.readAll(), backup.lastUndo()]);
+    const empty = backup.isEmpty(data);
+    const last = backup.lastBackup();
+    show("Back up progress",
+      empty ? "There's no progress on this device yet." : `Saves the progress on this device to a file: ${named(data)}.`,
+      `${last ? `Last backup: ${day(last)}. ` : ""}The file can include player names, so keep it private. Apps that open on their own site aren't included.`,
+      [!empty && ["Save a backup", "stay", () => backup.save(data).then((saved) => saved && show("Backup made", "Check that the file is where you want it, like iCloud Drive.", "", [["Done", "stay", close[2]]]), failed)],
+        ["Restore from a backup", "home", () => $("b-file").click()],
+        undo && ["Undo the last restore", "plain", () => show("Undo the last restore?", "Puts back the progress from just before it. Anything played since then in those games is lost.", "", [["Undo it", "home", () => backup.undoRestore().then(() => location.reload(), failed)], close])],
+        close]);
+  } catch (err) { failed(err); }
+  if (!$("backup").open) $("backup").showModal();
+}
+$("grownups").addEventListener("click", openBackup);
+$("b-file").addEventListener("change", async () => {
+  const [file] = $("b-file").files;
+  $("b-file").value = ""; // so the same file can be picked again
+  if (!file) return;
+  try {
+    const data = backup.parse(await file.text());
+    show("Restore this backup?", `From ${day(data.madeAt)}, with ${named(data)}.`,
+      "It replaces the progress in those games on this device. Close them first if they're open in another tab. You can undo this.",
+      [["Replace progress", "home", () => backup.restore(data).then(() => { render(); show("Progress restored", "Open a game to check it.", "", [["Done", "stay", close[2]]]); }, failed)], ["Cancel", "plain", close[2]]]);
+  } catch (err) { failed(err); }
+});
 
 // iPhone and iPad only: they have no install button of their own.
 const HIDE = "store:install-hidden";

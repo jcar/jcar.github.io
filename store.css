@@ -69,6 +69,23 @@ h2 { font-size: 1.5rem; font-weight: 800; margin: 2.25rem 0 1rem; }
 .mini .badge { font-size: .8125rem; top: .5rem; left: .5rem; }
 .app.resting .tile { filter: grayscale(1) opacity(.45); }
 
+/* Pop-ups */
+dialog { border: 0; border-radius: 28px; padding: 1.75rem; background: var(--card); color: var(--ink); width: min(24rem, 88vw); text-align: center; }
+dialog::backdrop { background: rgb(8 14 30 / .6); }
+dialog h2 { margin: 0 0 1.25rem; }
+dialog button { display: block; width: 100%; min-height: 64px; border-radius: 999px; font-size: 1.25rem; }
+dialog button + button { margin-top: .75rem; }
+dialog button:disabled { opacity: .5; cursor: default; }
+dialog .home { background: var(--home); color: #fff; }
+dialog .stay { background: var(--go); color: #fff; }
+.backup { width: min(30rem, 92vw); }
+.backup h2 { margin-bottom: .75rem; }
+.backup p { margin: 0 0 1rem; text-wrap: pretty; }
+.backup .small { color: var(--soft); font-size: .9375rem; }
+.backup button { min-height: 56px; font-size: 1.125rem; }
+.backup .plain { min-height: 44px; color: var(--focus); }
+.grownups { display: block; margin: 2.5rem auto 0; padding: 0 1rem; }
+
 .note { background: var(--card); border-radius: 20px; padding: 1rem 1.25rem; margin: 2.5rem 0 0; display: flex; gap: 1rem; align-items: center; justify-content: space-between; }
 .note p { margin: 0; }
 button { font: inherit; font-weight: 800; color: inherit; background: none; border: 0; cursor: pointer; min-height: 44px; }
