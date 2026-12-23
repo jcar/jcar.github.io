@@ -121,6 +121,7 @@ For the picture, save a 960×600 WebP as `art/<repo-name>.webp` and set `art` to
 **How the page works**
 - In a browser, every app opens at its own address in a new tab.
 - From an iPad Home Screen there's no back button, so apps on `jcar.github.io` play inside `play.html`, which adds a small home tab on the left edge. Apps with their own domain open on their own site.
+- On an iPad in Safari, the top apps on `jcar.github.io` play full screen over the page, with the same home tab. Swiping down leaves full screen; the home tab's "Keep playing" goes back to it. Computers and phones still open a new tab.
 - "New" shows for 21 days after a project first appears in `projects.json` (`addedAt`), until it's opened. "Updated" shows when the repo was pushed to since that device last opened the app.
 - The Home Screen version opens offline. `sw.js` covers `index.html` and `play.html` only, never `/`, so it can't take charge of the apps. Don't widen it.
 - On an iPad, the Home Screen version keeps its own saves. They're separate from Safari's and from any game pinned by itself.

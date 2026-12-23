@@ -49,13 +49,19 @@
   <button class="home" id="home" type="button">Back to camp</button>
 </dialog>
 <script type="module">
-import { loadStore, markOpened, keepOffline, installed } from "./catalog.js";
+import { loadStore, markOpened, keepOffline, installed, fillScreen } from "./catalog.js";
 const $ = (id) => document.getElementById(id);
-const goHome = () => location.replace(installed() ? "index.html" : "./");
+// Set when Basecamp opened this page over itself (iPad in Safari).
+const camp = window !== parent && parent.backToCamp;
+const goHome = () => camp ? camp() : location.replace(installed() ? "index.html" : "./");
 
 $("tab").addEventListener("click", () => $("menu").showModal());
 $("home").addEventListener("click", goHome);
-$("stay").addEventListener("click", () => $("menu").close());
+$("stay").addEventListener("click", () => {
+  $("menu").close();
+  // A swipe down leaves full screen, so go back to it.
+  if (camp && !(parent.document.fullscreenElement || parent.document.webkitFullscreenElement)) fillScreen(window.frameElement);
+});
 $("menu").addEventListener("close", () => $("game").focus());
 
 const name = new URLSearchParams(location.search).get("app");

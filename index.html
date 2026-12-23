@@ -51,7 +51,7 @@
   </div>
 </main>
 <script type="module">
-import { loadStore, opened, markOpened, badge, installed, playUrl, keepOffline } from "./catalog.js";
+import { loadStore, opened, markOpened, badge, installed, playUrl, keepOffline, fillsScreen, fillScreen } from "./catalog.js";
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => {
@@ -84,9 +84,26 @@ function link(app, className) {
     // From the Home Screen, leave no page to go "back" to: a swipe from the left edge
     // in the middle of a game would otherwise close it.
     if (app.inside && installed()) { e.preventDefault(); location.replace(a.href); }
+    else if (app.inside && app.top && fillsScreen()) { e.preventDefault(); playFull(app); }
   });
   return a;
 }
+
+// iPad, in Safari: play over this page, on the whole screen. play.html brings the home tab,
+// and calls backToCamp when it's tapped.
+function playFull(app) {
+  const frame = el("iframe", { className: "full", title: app.title, src: `play.html?app=${encodeURIComponent(app.name)}`,
+    allow: "autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write; screen-wake-lock" });
+  document.body.append(frame);
+  document.documentElement.classList.add("playing");
+  fillScreen(frame);
+}
+window.backToCamp = () => {
+  if (document.fullscreenElement || document.webkitFullscreenElement) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  document.querySelector("iframe.full")?.remove();
+  document.documentElement.classList.remove("playing");
+  render();
+};
 
 function card(app, seen) {
   const a = link(app, app.top ? "app" : "app mini");
@@ -147,8 +164,9 @@ try {
   addEventListener("keydown", (e) => {
     if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
   });
-  // Back from an app that opened in its own tab.
-  addEventListener("focus", () => { if (!$("q").value) render(); });
+  // Back from an app that opened in its own tab. Not on "focus": that fires in the middle of the
+  // first tap, and redrawing then loses the tap.
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !$("q").value) render(); });
   addEventListener("online", render);
   addEventListener("offline", render);
   addEventListener("pageshow", (e) => { if (e.persisted) render(); });

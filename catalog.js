@@ -60,6 +60,15 @@ export function badge(app, seen = opened(), now = Date.now()) {
 // Running from the Home Screen, with no browser buttons around it.
 export const installed = () => navigator.standalone === true || matchMedia("(display-mode: standalone)").matches;
 
+// iPads say they are Macs, but no Mac has a touch screen. Off where the browser can't fill the screen.
+export const fillsScreen = () => /iPad|Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1 &&
+  Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+
+// Only works straight from a tap. If the browser says no, the app still fills the page.
+export function fillScreen(el) {
+  try { (el.requestFullscreen || el.webkitRequestFullscreen).call(el)?.catch?.(() => {}); } catch { /* stay in the page */ }
+}
+
 // The Home Screen version has no back button, so it plays apps in play.html, which adds one.
 // In a browser, apps open at their own address.
 export const playUrl = (app) => app.inside && installed() ? `play.html?app=${encodeURIComponent(app.name)}` : app.url;
