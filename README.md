@@ -17,7 +17,7 @@ scripts/build-projects.mjs ──► projects.json ──► index.html (the pag
                     launcher.config.json (names, icons, groups, exclusions)
 ```
 
-- **Nothing here is edited by hand to add a project.** The Action finds every repo of mine that has Pages turned on and writes `projects.json`. The page reads that file.
+- **Nothing here is edited by hand to add a project.** The Action finds every repo of mine that has Pages turned on (or an address under `domains`) and writes `projects.json`. The page reads that file.
 - **Two repos, two jobs.** `jcar/jcar.github.io` (this one) is the website. `jcar/jcar` is the README shown on my GitHub profile page. They're unrelated, so editing one never affects the other.
 
 ## Files
@@ -27,6 +27,7 @@ scripts/build-projects.mjs ──► projects.json ──► index.html (the pag
 | `index.html` | The page itself | Rarely |
 | `launcher.config.json` | Display names, icons, groups, exclusions | Yes, this is the control panel |
 | `icons/` | App icons shown on the cards (256px WebP or SVG) | When an app's icon changes |
+| `store/` | The kids' store (see [The Store](#the-store)) | When its look or art changes |
 | `projects.json` | Generated list of projects | No, the Action overwrites it |
 | `scripts/build-projects.mjs` | Builds `projects.json` from the GitHub API | Rarely |
 | `.github/workflows/build-launcher.yml` | Runs the script nightly and on demand | Rarely |
@@ -79,6 +80,7 @@ gh workflow run build-launcher.yml -R jcar/jcar.github.io
   "exclude": [],
   "includeForks": false,
   "includeArchived": false,
+  "domains": {},
   "titles": {},
   "icons": {}
 }
@@ -91,14 +93,37 @@ gh workflow run build-launcher.yml -R jcar/jcar.github.io
 | `otherLabel` | Name of the catch-all group | As soon as Pages redeploys |
 | `titles` | Display names, e.g. `"muthur-terminal": "MU-TH-UR 6000"`. Otherwise the repo name is title-cased. | After the list rebuilds |
 | `icons` | Per repo: an image in this repo's `icons/` folder (`"black-bass": "icons/black-bass.webp"`) or an emoji (`"pwf-analysis": "🐟"`). Otherwise it gets a generated monogram tile. | After the list rebuilds |
+| `domains` | Address per repo, for apps not on GitHub Pages or to override one | After the list rebuilds |
 | `exclude` | Repo names to leave off (same as `launcher-hide`, but kept here) | After the list rebuilds |
+| `store` | The kids' store: its name, and each app's title, blurb and art | As soon as Pages redeploys |
 | `includeForks` / `includeArchived` | Show forked or archived repos | After the list rebuilds |
 
 Pushing a change to `launcher.config.json` rebuilds the list automatically, so in practice every change shows up within a couple of minutes.
 
 **Icons.** Images are copied into `icons/` instead of linked from each app's site, so they load fast and don't break when an app moves its files. Use the app's own icon, usually the 512px one in its web manifest. Save it as a 256px WebP named after the repo, and point `icons` at it. If an app changes its icon, the launcher keeps the old copy until it's replaced here.
 
-**Custom domains.** The script picks up custom domains from each repo's Pages settings (that's how `chess-trainer` links to chesshall.app). If one doesn't come through, set the repo's **About → Website** field and the launcher will use that.
+**Custom domains.** People should always land on an app's own domain, so the launcher and the store link to it.
+- **Hosted on GitHub Pages:** nothing to do. The script reads the custom domain from the repo's Pages settings (that's how `chess-trainer` links to chesshall.app and `pass-the-acorn` to passtheacorn.com).
+- **Hosted anywhere else, such as Vercel:** add it to `domains`, e.g. `"lootloop": "smashgrab.app"`. That also puts it on the launcher, since only Pages sites are found automatically.
+- A `domains` entry always wins, so it can also correct an address that comes through wrong.
+
+## The Store
+
+A kids' version of this page, at **https://jcar.github.io/store/**. On an iPad, open it in Safari and use Share → Add to Home Screen.
+
+**Adding an app.** Two ways, and either is enough:
+- Add it under `store.apps` in `launcher.config.json`. Apps appear in the order written there.
+- Tag its repo `store`. It appears after the listed apps once the list rebuilds, using its launcher title and icon.
+
+The app also has to be on the launcher (Pages on or listed under `domains`, no `launcher-hide`). For a picture card, save a 960×600 WebP as `store/art/<repo-name>.webp` and set `art` to that path.
+
+**How it works**
+- Apps on `jcar.github.io` play inside the store (`play.html`), with a small home tab on the left edge. Apps with their own domain open on their own site.
+- "New" shows for 21 days after a project first appears in `projects.json` (`addedAt`), until it's opened. "Updated" shows when the repo was pushed to since that device last opened the app.
+- `store/sw.js` keeps the store working offline. It covers `/store/` only. Each app handles its own offline files.
+- Installed on an iPad, the store keeps its own saves. They're separate from Safari's and from any game pinned to the Home Screen by itself.
+
+**Shared address, shared storage.** Every app on `jcar.github.io` shares one browser storage. An app's service worker must delete only caches that start with its own name, and its save keys need its own prefix.
 
 ## Refreshing the list
 
@@ -132,7 +157,7 @@ These are set once and should stay as they are:
 ## Troubleshooting
 
 **A project isn't showing up.** Check, in order:
-1. Pages is turned on in that repo (`has_pages` is what the script looks for).
+1. Pages is turned on in that repo (`has_pages` is what the script looks for), or the repo is listed under `domains`.
 2. If the repo is private, the launcher's GitHub App or token can see it (see [Private repos](#private-repos)).
 3. It isn't tagged `launcher-hide`, listed in `exclude`, a fork, or archived.
 4. The list has rebuilt since the change. Run the workflow manually.
@@ -174,7 +199,7 @@ The default Actions token only sees public repos. To see the private ones, the w
    gh variable set LAUNCHER_APP_CLIENT_ID -R jcar/jcar.github.io -b <client-id>
    gh secret set LAUNCHER_APP_KEY -R jcar/jcar.github.io < ~/Downloads/<app-name>.*.private-key.pem
    ```
-5. Run Build launcher and check the log shows `Found N Pages sites out of M repos` with M counting private repos. Then delete the `.pem` file and the old personal token (github.com/settings/personal-access-tokens) and remove the `LAUNCHER_TOKEN` secret.
+5. Run Build launcher and check the log shows `Found N sites out of M repos` with M counting private repos. Then delete the `.pem` file and the old personal token (github.com/settings/personal-access-tokens) and remove the `LAUNCHER_TOKEN` secret.
 
 **If the App stops working** (key deleted, App uninstalled), Build launcher fails or private projects drop off the list. The site stays up either way. To fix it, generate a new private key and save it over `LAUNCHER_APP_KEY`, or reinstall the App.
 

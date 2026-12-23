@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Store</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b93228" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#8f2b24" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="The Store">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="store.css">
+</head>
+<body>
+<div class="awning" aria-hidden="true"></div>
+<main>
+  <h1 id="title">The Store</h1>
+  <div id="again"></div>
+  <h2 id="all" hidden>All apps</h2>
+  <ul class="shelf" id="shelf"></ul>
+  <div class="note" id="install" hidden>
+    <p><strong>Grown-ups:</strong> tap Share, then Add to Home Screen, to keep the store on this iPad.</p>
+    <button type="button" id="dismiss">Hide</button>
+  </div>
+</main>
+<script type="module">
+import { loadStore, opened, markOpened, badge, installed, playUrl, keepOffline } from "./catalog.js";
+
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => {
+  const n = Object.assign(document.createElement(tag), props);
+  n.append(...kids.filter(Boolean));
+  return n;
+};
+const isImage = (s) => /\.(png|svg|webp|jpe?g|gif|avif)$/i.test(s || "");
+
+let store;
+
+function picture(app) {
+  if (app.art) return el("img", { src: app.art, alt: "" });
+  if (isImage(app.icon)) return el("img", { src: `../${app.icon}`, alt: "", className: "small" });
+  return el("span", { textContent: app.icon || app.title[0] });
+}
+
+function link(app, className) {
+  const a = el("a", { className, href: playUrl(app) });
+  a.dataset.app = app.name;
+  a.addEventListener("click", (e) => {
+    markOpened(app.name);
+    // From the Home Screen, leave no page to go "back" to: a swipe from the left edge
+    // in the middle of a game would otherwise close it.
+    if (app.inside && installed()) { e.preventDefault(); location.replace(a.href); }
+  });
+  return a;
+}
+
+function render() {
+  const seen = opened();
+  const last = store.apps.filter((a) => seen[a.name]).sort((a, b) => seen[b.name] - seen[a.name])[0];
+  $("again").replaceChildren();
+  if (last) {
+    const a = link(last, "again");
+    if (last.art) a.append(el("img", { className: "art", src: last.art, alt: "" }));
+    a.append(el("span", { className: "words" }, "Keep playing",
+      el("strong", { textContent: last.title }), el("span", { className: "go", textContent: "Play" })));
+    $("again").append(a);
+  }
+  $("all").hidden = !last;
+  $("shelf").replaceChildren(...store.apps.map((app) => {
+    const a = link(app, "app");
+    const tag = badge(app, seen);
+    // Without internet, only apps opened on this device before can start.
+    const resting = !navigator.onLine && !seen[app.name];
+    a.classList.toggle("resting", resting);
+    a.append(
+      el("div", { className: "pic" }, picture(app), tag && el("span", { className: "badge", textContent: tag })),
+      el("h3", { textContent: app.title }),
+      el("p", { textContent: resting ? "Needs the internet the first time" : app.blurb }));
+    return el("li", {}, a);
+  }));
+}
+
+try {
+  store = await loadStore();
+  document.title = store.title;
+  $("title").textContent = store.title;
+  render();
+  addEventListener("online", render);
+  addEventListener("offline", render);
+  addEventListener("pageshow", (e) => { if (e.persisted) render(); });
+} catch (err) {
+  console.error(err);
+  $("shelf").replaceWith(el("p", { className: "empty", textContent: "The store can't open right now. Check the internet, then try again." }));
+}
+
+// iPhone and iPad only: they have no install button of their own.
+const HIDE = "store:install-hidden";
+if (navigator.standalone === false && navigator.maxTouchPoints > 1 && !localStorage.getItem(HIDE)) $("install").hidden = false;
+$("dismiss").addEventListener("click", () => { localStorage.setItem(HIDE, "1"); $("install").hidden = true; });
+keepOffline();
+</script>
+</body>
+</html>

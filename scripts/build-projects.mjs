@@ -1,4 +1,5 @@
-// Builds projects.json from every repo on this account that has GitHub Pages turned on.
+// Builds projects.json from every repo on this account that has GitHub Pages turned on,
+// plus any repo given an address under "domains" in launcher.config.json (hosted anywhere).
 // Runs in GitHub Actions (see .github/workflows/build-launcher.yml). Node 20+, no dependencies.
 import { readFile, writeFile } from "node:fs/promises";
 
@@ -11,6 +12,10 @@ if (!owner) throw new Error("OWNER is not set.");
 const config = JSON.parse(await readFile(new URL("../launcher.config.json", import.meta.url), "utf8"));
 const exclude = new Set((config.exclude || []).map((n) => n.toLowerCase()));
 exclude.add(`${owner}.github.io`.toLowerCase()); // the launcher itself
+
+// "smashgrab.app" or a full https:// address, by repo name. Wins over whatever GitHub says.
+const domains = new Map(Object.entries(config.domains || {}).map(([name, address]) =>
+  [name.toLowerCase(), new URL(/^https?:\/\//i.test(address) ? address : `https://${address}`).href]));
 
 const headers = {
   Accept: "application/vnd.github+json",
@@ -43,7 +48,7 @@ for (let page = 1; ; page++) {
 }
 
 const keep = repos.filter((r) =>
-  r.has_pages &&
+  (r.has_pages || domains.has(r.name.toLowerCase())) &&
   !exclude.has(r.name.toLowerCase()) &&
   !(r.topics || []).includes("launcher-hide") &&
   (config.includeForks || !r.fork) &&
@@ -53,11 +58,20 @@ const keep = repos.filter((r) =>
 const titleCase = (name) =>
   name.replace(/[-_]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()).trim();
 
+// Remember when each project first showed up, so the store can mark new ones.
+// No date means it was already here before dates were kept.
+const listFile = new URL("../projects.json", import.meta.url);
+const before = await readFile(listFile, "utf8").then((t) => JSON.parse(t).projects, () => null);
+const addedAt = (name) => {
+  const old = before?.find((p) => p.name === name);
+  return old || !before ? old?.addedAt || null : new Date().toISOString();
+};
+
 const projects = [];
 for (const r of keep) {
   // The Pages API knows about custom domains; fall back to the repo's website field, then the default URL.
-  let url = null;
-  try {
+  let url = domains.get(r.name.toLowerCase()) || null;
+  if (!url) try {
     const pages = await gh(`/repos/${r.owner.login}/${r.name}/pages`);
     url = pages?.html_url || null;
   } catch { /* not readable with this token; fall through */ }
@@ -74,13 +88,18 @@ for (const r of keep) {
     language: r.language,
     private: r.private,
     pushedAt: r.pushed_at,
+    addedAt: addedAt(r.name),
   });
+}
+
+for (const name of domains.keys()) {
+  if (!repos.some((r) => r.name.toLowerCase() === name)) console.warn(`"domains" lists ${name}, but no repo by that name is visible.`);
 }
 
 projects.sort((a, b) => a.title.localeCompare(b.title));
 
 await writeFile(
-  new URL("../projects.json", import.meta.url),
+  listFile,
   JSON.stringify({ owner, generatedAt: new Date().toISOString(), projects }, null, 2) + "\n"
 );
-console.log(`Found ${projects.length} Pages sites out of ${repos.length} repos.`);
+console.log(`Found ${projects.length} sites out of ${repos.length} repos.`);

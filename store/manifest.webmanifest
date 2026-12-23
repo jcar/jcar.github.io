@@ -1,0 +1,16 @@
+{
+  "id": "/store/",
+  "name": "The Store",
+  "short_name": "The Store",
+  "description": "Our family's apps.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#dcebf7",
+  "theme_color": "#b93228",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
