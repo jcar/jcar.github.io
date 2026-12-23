@@ -1,10 +1,12 @@
 :root {
-  --page: #dcebf7; --ink: #1c2a4a; --soft: #4c5d80; --card: #ffffff;
-  --awning: #2f5d8f; --awning-2: #386a9f; --go: #1f7a4d; --focus: #1b5fc9;
+  --page: #e4f0fa; --ink: #1c2a4a; --soft: #3c4c6d; --card: #ffffff;
+  --home: #2f5d8f; --go: #1f7a4d; --focus: #1b5fc9;
+  --sun: #ffe7a8; --far: #c9dcee; --hill: #c6e0db; --meadow: #bddccf; --pines: #aed2bf; --water: #b5d6ea;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #14203a; --ink: #eef3fc; --soft: #a9b8d6; --card: #213050; --awning: #2a4672; --awning-2: #31507f; --go: #2c9562; --focus: #8fbcff; }
+  :root { --page: #131d35; --ink: #eef3fc; --soft: #b9c6e0; --card: #213050; --home: #3a679e; --go: #2c9562; --focus: #8fbcff;
+    --sun: #e9e3c8; --far: #22345a; --hill: #1b354f; --meadow: #1b394b; --pines: #1c4249; --water: #173556; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -17,21 +19,19 @@ a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
 [hidden] { display: none !important; }
 
-/* A quiet shop awning: two close blues */
-.awning { padding-top: env(safe-area-inset-top, 0px); background: var(--awning); }
-.awning::after {
-  content: ""; display: block; height: 34px; background-color: var(--page); background-repeat: repeat-x;
-  background-image:
-    radial-gradient(circle at 50% 0, var(--awning) 0 19.5px, transparent 20px),
-    radial-gradient(circle at 50% 0, var(--awning-2) 0 19.5px, transparent 20px),
-    linear-gradient(90deg, var(--awning) 50%, var(--awning-2) 50%);
-  background-size: 80px 20px, 80px 20px, 80px 14px;
-  background-position: -20px 14px, 20px 14px, 0 0;
-}
+/* The landscape: mountains at the top, then hills and pines, down to a lake */
+body { position: relative; }
+.scenery { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.scenery > * { position: absolute; left: 0; width: 100%; }
+.land { top: 0; height: 100%; }
+.woods { top: calc(70% - 120px); height: 121px; }
+.peaks { top: env(safe-area-inset-top, 0px); height: 760px; }
+.scenery .sun { left: 50%; top: calc(54px + env(safe-area-inset-top, 0px)); width: 70px; height: 70px; border-radius: 50%; background: var(--sun); }
+.l1 { fill: var(--far); } .l2 { fill: var(--hill); } .l3 { fill: var(--meadow); } .l4 { fill: var(--pines); } .water { fill: var(--water); }
 
-main { max-width: 75rem; margin: 0 auto; padding: 1.25rem max(1.75rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(1.75rem, env(safe-area-inset-left)); }
+main { max-width: 75rem; margin: 0 auto; padding: calc(1.25rem + env(safe-area-inset-top)) max(1.75rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(1.75rem, env(safe-area-inset-left)); }
 h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin: 0; }
-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 8.5rem; }
 input { font: inherit; font-size: 1.125rem; color: inherit; background: var(--card); border: 0; border-radius: 999px; padding: .75rem 1.25rem; width: min(18rem, 100%); -webkit-user-select: text; user-select: text; }
 input::placeholder { color: var(--soft); opacity: 1; }
 h2 { font-size: 1.5rem; font-weight: 800; margin: 2.25rem 0 1rem; }
@@ -73,6 +73,8 @@ button { font: inherit; font-weight: 800; color: inherit; background: none; bord
 
 @media (max-width: 42rem) {
   main { padding-left: 1.1rem; padding-right: 1.1rem; }
+  header { margin-bottom: 5.5rem; }
+  .scenery .sun { left: auto; right: 1.6rem; top: calc(14px + env(safe-area-inset-top, 0px)); width: 48px; height: 48px; }
   .shelf { grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 1.25rem 1rem; }
   .shelf.minis { grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr)); }
   .mini .pic { border-radius: 22%; }
