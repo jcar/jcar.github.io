@@ -197,7 +197,14 @@ function show(title, text, small, buttons) {
   $("b-text").textContent = text;
   $("b-small").textContent = small;
   $("b-small").hidden = !small;
-  $("b-buttons").replaceChildren(...buttons.filter(Boolean).map(([label, className, onclick]) => el("button", { type: "button", textContent: label, className, onclick })));
+  const made = buttons.filter(Boolean).map(([label, className, act]) => el("button", { type: "button", textContent: label, className, onclick: () => {
+    // Locked while it works: a second tap on "Replace progress" would overwrite the undo copy.
+    const working = act();
+    if (!working?.finally) return;
+    made.forEach((b) => { b.disabled = true; });
+    working.finally(() => made.forEach((b) => { b.disabled = false; }));
+  } }));
+  $("b-buttons").replaceChildren(...made);
 }
 const close = ["Close", "plain", () => $("backup").close()];
 const failed = (err) => { console.error(err); show("That didn't work", err.message || "Something went wrong.", "Nothing was changed.", [["Try again", "home", openBackup], close]); };
@@ -213,7 +220,7 @@ async function openBackup() {
       `${last ? `Last backup: ${day(last)}. ` : ""}The file can include player names, so keep it private. Apps that open on their own site aren't included.`,
       [!empty && ["Save a backup", "stay", () => backup.save(data).then((saved) => saved && show("Backup made", "Check that the file is where you want it, like iCloud Drive.", "", [["Done", "stay", close[2]]]), failed)],
         ["Restore from a backup", "home", () => $("b-file").click()],
-        undo && ["Undo the last restore", "plain", () => show("Undo the last restore?", "Puts back the progress from just before it. Anything played since then in those games is lost.", "", [["Undo it", "home", () => backup.undoRestore().then(() => location.reload(), failed)], close])],
+        undo && ["Undo the last restore", "plain", () => show("Undo the last restore?", "Puts back the progress from just before it. Anything played since then in those games is lost.", "", [["Undo it", "home", () => backup.undoRestore().then(() => { render(); show("Progress put back", "Open a game to check it.", "", [["Done", "stay", close[2]]]); }, failed)], close])],
         close]);
   } catch (err) { failed(err); }
   if (!$("backup").open) $("backup").showModal();
