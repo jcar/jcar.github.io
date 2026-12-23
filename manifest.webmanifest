@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "The Store",
-  "short_name": "The Store",
+  "name": "Basecamp",
+  "short_name": "Basecamp",
   "description": "Our family's apps.",
   "start_url": "index.html",
   "scope": "./",

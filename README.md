@@ -1,4 +1,4 @@
-# The Store
+# Basecamp
 
 The front door to everything I publish: **https://jcar.github.io**. The kids' apps are big picture cards at the top. Everything else is below.
 
@@ -27,7 +27,7 @@ scripts/build-projects.mjs ──► projects.json ──► index.html (the pag
 | `index.html` | The page itself | Rarely |
 | `launcher.config.json` | Display names, icons, groups, exclusions | Yes, this is the control panel |
 | `icons/` | App icons shown on the cards (256px WebP or SVG) | When an app's icon changes |
-| `play.html` | Runs an app inside the store, with a home tab (Home Screen version only) | Rarely |
+| `play.html` | Runs an app inside Basecamp, with a home tab (Home Screen version only) | Rarely |
 | `store.css`, `catalog.js`, `sw.js` | Look, app list, offline support | Rarely |
 | `art/` | Picture cards for the top apps (960×600 WebP) | When adding a top app |
 | `store/` | Forwards the old `/store/` address here | No |
@@ -74,7 +74,7 @@ gh workflow run build-launcher.yml -R jcar/jcar.github.io
 
 ```json
 {
-  "title": "Launchpad",
+  "title": "Basecamp",
   "categories": [
     { "topic": "tool", "label": "Tools" },
     { "topic": "game", "label": "Games" }
@@ -105,7 +105,7 @@ Pushing a change to `launcher.config.json` rebuilds the list automatically, so i
 
 **Icons.** Images are copied into `icons/` instead of linked from each app's site, so they load fast and don't break when an app moves its files. Use the app's own icon, usually the 512px one in its web manifest. Save it as a 256px WebP named after the repo, and point `icons` at it. If an app changes its icon, the launcher keeps the old copy until it's replaced here.
 
-**Custom domains.** People should always land on an app's own domain, so the launcher and the store link to it.
+**Custom domains.** People should always land on an app's own domain, so Basecamp links to it.
 - **Hosted on GitHub Pages:** nothing to do. The script reads the custom domain from the repo's Pages settings (that's how `chess-trainer` links to chesshall.app and `pass-the-acorn` to passtheacorn.com).
 - **Hosted anywhere else, such as Vercel:** add it to `domains`, e.g. `"lootloop": "smashgrab.app"`. That also puts it on the launcher, since only Pages sites are found automatically.
 - A `domains` entry always wins, so it can also correct an address that comes through wrong.

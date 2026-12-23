@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Store</title>
+<title>Basecamp</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0d1424">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="The Store">
+<meta name="apple-mobile-web-app-title" content="Basecamp">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/store-180.png">
 <link rel="stylesheet" href="store.css">
@@ -40,13 +40,13 @@
 <body>
 <iframe id="game" title="App" allow="autoplay; fullscreen; gamepad; accelerometer; gyroscope; clipboard-read; clipboard-write; screen-wake-lock"></iframe>
 <div class="cover" id="cover"><img id="art" alt="" hidden><span id="words">Opening…</span></div>
-<button class="tab" id="tab" type="button" aria-label="Back to the store">
+<button class="tab" id="tab" type="button" aria-label="Back to camp">
   <span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11.5 12 4l8.5 7.5M6 10v9.5h12V10"/></svg></span>
 </button>
 <dialog id="menu" aria-labelledby="ask">
   <h2 id="ask">All done?</h2>
   <button class="stay" id="stay" type="button">Keep playing</button>
-  <button class="home" id="home" type="button">Back to the store</button>
+  <button class="home" id="home" type="button">Back to camp</button>
 </dialog>
 <script type="module">
 import { loadStore, markOpened, keepOffline, installed } from "./catalog.js";

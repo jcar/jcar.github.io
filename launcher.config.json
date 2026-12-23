@@ -1,5 +1,5 @@
 {
-  "title": "Launchpad",
+  "title": "Basecamp",
   "categories": [
     { "topic": "tool", "label": "Tools" },
     { "topic": "game", "label": "Games" }
@@ -9,7 +9,7 @@
   "includeForks": false,
   "includeArchived": false,
   "store": {
-    "title": "The Store",
+    "title": "Basecamp",
     "topic": "store",
     "apps": {
       "alicorn-adventures": { "title": "Alicorn Adventures", "blurb": "Fly around and help your friends", "art": "art/alicorn-adventures.webp" },

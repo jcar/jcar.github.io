@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Store</title>
+<title>Basecamp</title>
 <meta name="theme-color" content="#e4f0fa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#131d35" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="The Store">
+<meta name="apple-mobile-web-app-title" content="Basecamp">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/store.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/store-180.png">
@@ -37,7 +37,7 @@
 </div>
 <main>
   <header>
-    <h1 id="title">The Store</h1>
+    <h1 id="title">Basecamp</h1>
     <input id="q" type="search" placeholder="Find an app" aria-label="Find an app" autocomplete="off" spellcheck="false">
   </header>
   <div id="again"></div>
@@ -46,7 +46,7 @@
   <div id="more"></div>
   <p class="empty" id="none" hidden>No apps by that name.</p>
   <div class="note" id="install" hidden>
-    <p><strong>Grown-ups:</strong> tap Share, then Add to Home Screen, to keep the store on this iPad.</p>
+    <p><strong>Grown-ups:</strong> tap Share, then Add to Home Screen, to keep Basecamp on this iPad.</p>
     <button type="button" id="dismiss">Hide</button>
   </div>
 </main>
@@ -154,7 +154,7 @@ try {
   addEventListener("pageshow", (e) => { if (e.persisted) render(); });
 } catch (err) {
   console.error(err);
-  $("shelf").replaceWith(el("p", { className: "empty", textContent: "The store can't open right now. Check the internet, then try again." }));
+  $("shelf").replaceWith(el("p", { className: "empty", textContent: "Basecamp can't open right now. Check the internet, then try again." }));
 }
 
 // iPhone and iPad only: they have no install button of their own.
