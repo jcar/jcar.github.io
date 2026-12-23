@@ -1,10 +1,10 @@
 :root {
   --page: #dcebf7; --ink: #1c2a4a; --soft: #4c5d80; --card: #ffffff;
-  --stripe: #e2483d; --stripe-shade: #b93228; --go: #1f7a4d; --focus: #1b5fc9;
+  --awning: #2f5d8f; --awning-2: #386a9f; --go: #1f7a4d; --focus: #1b5fc9;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --page: #14203a; --ink: #eef3fc; --soft: #a9b8d6; --card: #213050; --stripe: #c93f36; --stripe-shade: #8f2b24; --go: #2c9562; --focus: #8fbcff; }
+  :root { --page: #14203a; --ink: #eef3fc; --soft: #a9b8d6; --card: #213050; --awning: #2a4672; --awning-2: #31507f; --go: #2c9562; --focus: #8fbcff; }
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -17,25 +17,23 @@ a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 4px solid var(--focus); outline-offset: 4px; }
 [hidden] { display: none !important; }
 
-/* The shop awning */
-.awning {
-  padding-top: env(safe-area-inset-top, 0px); background: var(--stripe-shade);
-}
+/* A quiet shop awning: two close blues */
+.awning { padding-top: env(safe-area-inset-top, 0px); background: var(--awning); }
 .awning::after {
-  content: ""; display: block; height: 76px;
+  content: ""; display: block; height: 34px; background-color: var(--page); background-repeat: repeat-x;
   background-image:
-    radial-gradient(circle at 50% 0, var(--stripe) 0 32px, transparent 32.7px),
-    radial-gradient(circle at 50% 0, #fff 0 32px, transparent 32.7px),
-    linear-gradient(90deg, var(--stripe) 50%, #fff 50%);
-  background-size: 128px 40px, 128px 40px, 128px 44px;
-  background-position: -32px 44px, 32px 44px, 0 0;
-  background-repeat: repeat-x; background-color: var(--page);
+    radial-gradient(circle at 50% 0, var(--awning) 0 19.5px, transparent 20px),
+    radial-gradient(circle at 50% 0, var(--awning-2) 0 19.5px, transparent 20px),
+    linear-gradient(90deg, var(--awning) 50%, var(--awning-2) 50%);
+  background-size: 80px 20px, 80px 20px, 80px 14px;
+  background-position: -20px 14px, 20px 14px, 0 0;
 }
 
 main { max-width: 75rem; margin: 0 auto; padding: 1.25rem max(1.75rem, env(safe-area-inset-right)) calc(3rem + env(safe-area-inset-bottom)) max(1.75rem, env(safe-area-inset-left)); }
 h1 { font-size: clamp(2.25rem, 6vw, 3.5rem); font-weight: 800; line-height: 1; letter-spacing: -0.02em; margin: 0; }
 header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 input { font: inherit; font-size: 1.125rem; color: inherit; background: var(--card); border: 0; border-radius: 999px; padding: .75rem 1.25rem; width: min(18rem, 100%); -webkit-user-select: text; user-select: text; }
+input::placeholder { color: var(--soft); opacity: 1; }
 h2 { font-size: 1.5rem; font-weight: 800; margin: 2.25rem 0 1rem; }
 
 /* Keep playing */
