@@ -1,6 +1,6 @@
 {
   "owner": "jcar",
-  "generatedAt": "2026-12-29T06:30:19.065Z",
+  "generatedAt": "2026-12-30T06:30:34.038Z",
   "projects": [
     {
       "name": "alicorn-adventures",
@@ -74,6 +74,19 @@
       "addedAt": null
     },
     {
+      "name": "carters-recipes",
+      "title": "Carters Recipes",
+      "description": "The Carter family recipe book",
+      "url": "https://jcar.github.io/carters-recipes/",
+      "repoUrl": "https://github.com/jcar/carters-recipes",
+      "topics": [],
+      "icon": null,
+      "language": "JavaScript",
+      "private": false,
+      "pushedAt": "2026-12-29T20:38:24Z",
+      "addedAt": "2026-12-30T06:30:34.023Z"
+    },
+    {
       "name": "chess-club",
       "title": "Chess Club",
       "description": "Free chess club toolkit for K-12 teachers: scripted lessons, iPad student mode, printable worksheets",
@@ -135,7 +148,7 @@
       "icon": "🕊️",
       "language": "Python",
       "private": true,
-      "pushedAt": "2026-12-28T12:40:16Z",
+      "pushedAt": "2026-12-29T12:38:11Z",
       "addedAt": null
     },
     {
@@ -239,7 +252,7 @@
       "icon": "icons/lootloop.webp",
       "language": "TypeScript",
       "private": true,
-      "pushedAt": "2026-12-23T17:43:12Z",
+      "pushedAt": "2026-12-29T20:42:33Z",
       "addedAt": "2026-12-23T17:00:12.943Z"
     },
     {
