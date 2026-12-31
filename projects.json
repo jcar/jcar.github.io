@@ -1,6 +1,6 @@
 {
   "owner": "jcar",
-  "generatedAt": "2026-12-30T06:30:34.038Z",
+  "generatedAt": "2026-12-31T06:31:41.852Z",
   "projects": [
     {
       "name": "alicorn-adventures",
@@ -82,8 +82,8 @@
       "topics": [],
       "icon": null,
       "language": "JavaScript",
-      "private": false,
-      "pushedAt": "2026-12-29T20:38:24Z",
+      "private": true,
+      "pushedAt": "2026-12-30T23:51:46Z",
       "addedAt": "2026-12-30T06:30:34.023Z"
     },
     {
@@ -148,7 +148,7 @@
       "icon": "🕊️",
       "language": "Python",
       "private": true,
-      "pushedAt": "2026-12-29T12:38:11Z",
+      "pushedAt": "2026-12-30T12:35:56Z",
       "addedAt": null
     },
     {
@@ -252,7 +252,7 @@
       "icon": "icons/lootloop.webp",
       "language": "TypeScript",
       "private": true,
-      "pushedAt": "2026-12-29T20:42:33Z",
+      "pushedAt": "2026-12-31T00:37:11Z",
       "addedAt": "2026-12-23T17:00:12.943Z"
     },
     {
